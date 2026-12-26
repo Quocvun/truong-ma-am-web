@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta name="theme-color" content="#111b20">
+  <meta name="description" content="Trò chơi kinh dị 3D Trường Ma Ám. Khám phá trường học, thu thập ấn và vượt qua 220 hồ sơ thực thể trên trình duyệt.">
+  <title>Trường Ma Ám — Ca trực cuối cùng</title>
+  <script type="module" crossorigin src="./assets/index-2xBpbtT7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-yXAQTQ-K.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Thế giới 3D của trường học"></canvas>
+  <div id="film" aria-hidden="true"></div>
+  <div id="fear-vignette" aria-hidden="true"></div>
+  <section id="title" class="screen">
+    <div class="title-shade"></div>
+    <header class="masthead">
+      <div class="brand"><span class="mark">09</span><span>HỒ SƠ TRƯỜNG HỌC<small>TÀI LIỆU CA TRỰC ĐÊM</small></span></div>
+      <div class="edition"><i></i> PHIÊN BẢN WEB <b> / 01</b></div>
+    </header>
+    <main class="title-content">
+      <div class="eyebrow"><span></span> KINH DỊ / SINH TỒN</div>
+      <h1>Trường học<br><em>Ma ám</em></h1>
+      <div class="subtitle">Ca trực cuối cùng</div>
+      <p>Thu thập những ấn thất lạc và tìm đường ra khỏi trường trước khi nỗi sợ lấn át.</p>
+      <button id="start" class="primary"><span>Bắt đầu ca trực</span><b>→</b></button>
+      <div class="title-actions">
+        <button id="rules">Luật chơi <span>↗</span></button>
+        <button id="wardrobe">Nhân vật <span>↗</span></button>
+        <button id="gallery">Hồ sơ ma <span>↗</span></button>
+      </div>
+    </main>
+    <div class="hero-caption"><span class="caption-line"></span><div><small>THỰC THỂ / 001</small><strong>Hanako-san</strong></div></div>
+    <footer class="title-footer"><span>01 / KHÁM PHÁ <i></i> 02 / THU THẬP <i></i> 03 / THOÁT HIỂM</span><strong>220 HỒ SƠ THỰC THỂ</strong></footer>
+  </section>
+  <section id="hud" class="screen" hidden>
+    <div class="hud-top">
+      <div class="objective"><small id="floor-label">TẦNG 01 / 03</small><strong id="seal-count">Ấn thu thập 0 / 5</strong><div id="seal-bars"></div></div>
+      <div class="meters"><small>ĐÈN PIN <b id="battery-label">100%</b></small><div class="meter"><i id="battery-bar"></i></div>
+      <small>THỂ LỰC <b id="stamina-label">100%</b></small><div class="meter cool"><i id="stamina-bar"></i></div></div>
+    </div>
+    <div class="crosshair"></div>
+    <div id="prompt" class="prompt" hidden></div>
+    <div id="warning" class="warning" hidden>HIỆN DIỆN Ở RẤT GẦN</div>
+    <div class="hud-bottom"><span>TAB · Bản đồ &nbsp; F · Đèn pin &nbsp; V · Góc nhìn &nbsp; ESC · Dừng</span><strong id="fear-label">LO ÂU 0%</strong></div>
+  </section>
+  <section id="dialog" class="modal" hidden>
+    <div class="dialog panel">
+      <div class="panel-top"><span id="dialog-kicker" class="kicker">HƯỚNG DẪN</span><button id="close" class="close" aria-label="Đóng">×</button></div>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+    </div>
+  </section>
+  <section id="archive" class="modal archive" hidden>
+    <div class="archive-panel panel">
+      <header class="archive-head"><div><span class="kicker">THƯ VIỆN / THỰC THỂ</span><h2>Hồ sơ ma <small>220</small></h2></div><button id="archive-close" class="close" aria-label="Đóng thư viện">×</button></header>
+      <div class="archive-grid">
+        <div class="archive-list"><input id="search" type="search" placeholder="Tìm tên hoặc mô tả…" aria-label="Tìm hồ sơ"><div id="entries"></div></div>
+        <div class="archive-detail">
+          <div class="preview-wrap"><canvas id="preview" aria-label="Mô hình ma 3D xoay"></canvas><span>KÉO ĐỂ XOAY · CUỘN ĐỂ PHÓNG</span></div>
+          <div class="detail"><span id="profile-id" class="kicker"></span><h3 id="profile-name"></h3><p id="profile-desc"></p>
+          <div class="detail-line"><small>DẠNG</small><strong id="profile-kind"></strong></div>
+          <div class="detail-line"><small>HÀNH VI</small><strong id="profile-mode"></strong></div>
+          <button id="trial" class="primary">Thử thực thể <b>→</b></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="wardrobe-screen" class="modal" hidden>
+    <div class="wardrobe-panel panel">
+      <header class="archive-head"><div><span class="kicker">CA TRỰC / HỒ SƠ HỌC SINH</span><h2>Chọn nhân vật</h2></div>
+        <button id="wardrobe-close" class="close" aria-label="Đóng nhân vật">×</button></header>
+      <div class="wardrobe-grid">
+        <div class="preview-wrap"><canvas id="wardrobe-preview" aria-label="Xem nhân vật 3D"></canvas>
+          <span>KÉO ĐỂ XOAY · CUỘN ĐỂ PHÓNG</span></div>
+        <div class="wardrobe-info"><span class="kicker">TRANG PHỤC / 03</span>
+          <h3>Đồng phục ca trực</h3><p>Trang phục hiển thị khi đổi sang góc nhìn thứ ba bằng phím V.</p>
+          <div id="outfit-list"></div><button id="equip" class="primary">Sử dụng trang phục <b>→</b></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="touch-controls" hidden>
+    <div id="joystick" aria-label="Điều khiển di chuyển"><i></i></div>
+    <div class="touch-actions">
+      <button data-touch="pause" aria-label="Tạm dừng">Ⅱ</button>
+      <button data-touch="map" aria-label="Bản đồ">▤</button>
+      <button data-touch="light" aria-label="Đèn pin">☼</button>
+      <button data-touch="view" aria-label="Góc nhìn">◉</button>
+      <button data-touch="use" aria-label="Tương tác">E</button>
+    </div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <div id="error" class="fatal" hidden></div>
+</body>
+</html>
