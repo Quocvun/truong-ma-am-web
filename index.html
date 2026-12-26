@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#111b20">
   <meta name="description" content="Trò chơi kinh dị 3D Trường Ma Ám. Khám phá trường học, thu thập ấn và vượt qua 220 hồ sơ thực thể trên trình duyệt.">
   <title>Trường Ma Ám — Ca trực cuối cùng</title>
-  <script type="module" crossorigin src="./assets/index-p1472afF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CRXkUvnY.css">
+  <script type="module" crossorigin src="./assets/index-BsBkm6rb.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BkpqvWIu.css">
 </head>
 <body>
   <canvas id="world" aria-label="Thế giới 3D của trường học"></canvas>
   <div id="film" aria-hidden="true"></div>
   <div id="fear-vignette" aria-hidden="true"></div>
+  <div id="hide-view" aria-hidden="true" hidden></div>
   <section id="title" class="screen">
     <div class="title-shade"></div>
     <header class="masthead">
@@ -27,13 +28,14 @@
       <p>Thu thập những ấn thất lạc và tìm đường ra khỏi trường trước khi nỗi sợ lấn át.</p>
       <button id="start" class="primary"><span>Bắt đầu ca trực</span><b>→</b></button>
       <div class="title-actions">
+        <button id="new-run" hidden>Ca trực mới <span>↗</span></button>
         <button id="rules">Luật chơi <span>↗</span></button>
         <button id="wardrobe">Nhân vật <span>↗</span></button>
         <button id="gallery">Hồ sơ ma <span>↗</span></button>
       </div>
     </main>
     <div class="hero-caption"><span class="caption-line"></span><div><small>THỰC THỂ / 001</small><strong>Hanako-san</strong></div></div>
-    <footer class="title-footer"><span>01 / KHÁM PHÁ <i></i> 02 / THU THẬP <i></i> 03 / THOÁT HIỂM</span><button id="credits">Nguồn tài nguyên</button><strong>220 HỒ SƠ THỰC THỂ</strong></footer>
+    <footer class="title-footer"><span>01 / KHÁM PHÁ <i></i> 02 / THU THẬP <i></i> 03 / THOÁT HIỂM</span><div class="footer-links"><button id="journal">Nhật ký</button><button id="credits">Nguồn tài nguyên</button></div><strong>220 HỒ SƠ THỰC THỂ</strong></footer>
   </section>
   <section id="hud" class="screen" hidden>
     <div class="hud-top">
