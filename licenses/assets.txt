@@ -1,0 +1,18 @@
+Trường Ma Ám — Ca trực cuối cùng
+
+Surface maps, licensed CC0 by Poly Haven
+
+Old Mosaic Floor — Amal Kumar
+https://polyhaven.com/a/old_mosaic_floor
+
+Plastered Wall 04 — Rob Tuytel
+https://polyhaven.com/a/plastered_wall_04
+
+Wood Table 001 — Dimitrios Savva (photography), Rico Cilliers (processing)
+https://polyhaven.com/a/wood_table_001
+
+License: https://polyhaven.com/license
+
+3D character geometry, room props, signs and audio effects are generated
+in the project. Ghost base meshes are generated from the project catalog.
+Three.js is distributed under the MIT license in three.txt.
